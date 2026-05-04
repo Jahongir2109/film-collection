@@ -1,0 +1,37 @@
+<app-breadcrumbs [items]="breadcrumbItems" />
+
+<section class="home" aria-labelledby="catalog-heading">
+  <h1 id="catalog-heading" class="visually-hidden">Film catalog</h1>
+
+  <div class="toolbar">
+    <label class="search">
+      <span class="visually-hidden">Search by title</span>
+      <input
+        type="search"
+        class="search-input"
+        placeholder="Search by title…"
+        [value]="searchQuery()"
+        (input)="onSearchInput($event)"
+        appAutofocus
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </label>
+  </div>
+
+  @if (filteredFilms().length === 0) {
+    <p class="empty" role="status">Nothing found</p>
+  } @else {
+    <ul class="grid">
+      @for (film of filteredFilms(); track film.id) {
+        <li>
+          <app-film-card
+            [film]="film"
+            (favoriteToggled)="onToggleFavorite($event)"
+            (openDetails)="onOpenDetails($event)"
+          />
+        </li>
+      }
+    </ul>
+  }
+</section>

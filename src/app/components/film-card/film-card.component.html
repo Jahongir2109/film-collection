@@ -1,0 +1,27 @@
+<article
+  class="card"
+  role="button"
+  tabindex="0"
+  (click)="onCardClick()"
+  (keydown.enter)="onCardClick()"
+  (keydown.space)="$event.preventDefault(); onCardClick()"
+>
+  <div class="poster-wrap">
+    <img [src]="film().posterUrl" [alt]="film().title" width="300" height="450" loading="lazy" />
+  </div>
+  <div class="body">
+    <h2 class="title">{{ film().title }}</h2>
+    <p class="meta">{{ film().year }} · {{ film().genre }}</p>
+    <p class="rating">★ {{ film().rating.toFixed(1) }}</p>
+    <button type="button" class="fav-btn" (click)="onFavoriteClick($event)">
+      @switch (film().isFavorite) {
+        @case (true) {
+          Remove from favorites
+        }
+        @default {
+          Add to favorites
+        }
+      }
+    </button>
+  </div>
+</article>

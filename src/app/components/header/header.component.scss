@@ -1,0 +1,40 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+.nav {
+  display: flex;
+  gap: 1.25rem;
+
+  a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      color: var(--text);
+    }
+
+    &.is-active {
+      color: var(--accent);
+    }
+  }
+}

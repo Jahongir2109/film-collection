@@ -1,0 +1,40 @@
+<app-breadcrumbs [items]="breadcrumbItems()" />
+
+@if (film(); as f) {
+  <article class="detail" aria-labelledby="film-title">
+    <a routerLink="/" class="back">← Back</a>
+
+    <div class="layout">
+      <div class="poster">
+        <img [src]="f.posterUrl" [alt]="f.title" width="300" height="450" />
+      </div>
+      <div class="info">
+        <h1 id="film-title">{{ f.title }}</h1>
+        <dl class="facts">
+          <div>
+            <dt>Year</dt>
+            <dd>{{ f.year }}</dd>
+          </div>
+          <div>
+            <dt>Genre</dt>
+            <dd>{{ f.genre }}</dd>
+          </div>
+          <div>
+            <dt>Rating</dt>
+            <dd>★ {{ f.rating.toFixed(1) }} / 10</dd>
+          </div>
+          <div>
+            <dt>Duration</dt>
+            <dd>{{ f.duration | duration }}</dd>
+          </div>
+        </dl>
+        <p class="desc">{{ f.description }}</p>
+      </div>
+    </div>
+  </article>
+} @else {
+  <div class="not-found" role="alert">
+    <p>Film not found.</p>
+    <a routerLink="/" class="back-link">← Back to catalog</a>
+  </div>
+}
